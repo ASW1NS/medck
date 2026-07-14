@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/home";
+import UserLogin from "./pages/userlogin";
+import UserRegister from "./pages/userregister";
+import UserDashboard from "./pages/userdashboard";
+import PharmacyRegister from "./pages/pharmacyregister";
+import PharmacyLogin from "./pages/pharmacylogin";
+import PharmacyDashboard from "./pages/Pharmacydashborad";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/userlogin" element={<UserLogin />} />
+        <Route path="/plogin" element={<PharmacyLogin />} />
+        <Route path="/userregister" element={<UserRegister/>}/>
+        <Route path="/userdashboard" element={<ProtectedRoute storageKey="user" loginPath="/userlogin"><UserDashboard /></ProtectedRoute>} />
+        <Route path="/pharmacyregister" element={<PharmacyRegister />} />
+        <Route path="/pharmacylogin" element={<PharmacyLogin />} />
+        <Route path="/pharmacydashboard" element={<ProtectedRoute storageKey="pharmacy" loginPath="/pharmacylogin"><PharmacyDashboard /></ProtectedRoute>} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 
