@@ -151,18 +151,18 @@ function UserDashboard() {
 
 
                     <h4 className="card-title">
-                        Nearby Pharmacies
+                        Prescription Reader
                     </h4>
 
                     <p className="card-text">
-                        View pharmacies near your location.
+                        Upload your prescription and find medicines.
                     </p>
 
                     <button
                         className="btn btn-success"
-                        onClick={() => navigate("/nearbypharmacy")}
+                        onClick={() => navigate("/prescriptionreader")}
                     >
-                        Search Now →
+                        Upload Prescription →
                     </button>
 
                 </div>

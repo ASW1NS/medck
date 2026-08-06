@@ -2,8 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import addMedicine from "../assets/addmed.png";
 import viewMedicine from "../assets/viewmed.png";
-import updateMedicine from "../assets/updatemed.png";
-import deleteMedicine from "../assets/deletemed.png";
+
 
 
 
@@ -149,6 +148,7 @@ function Pharmacydashboard() {
 
                             <button
                                 className="btn btn-success"
+                                onClick={() => navigate("/addmedicine")}
                             >
 
                                 Add Medicine →
@@ -161,7 +161,7 @@ function Pharmacydashboard() {
 
                 </div>
 
-                {/* View Medicine */}
+                {/* Manage Medicine */}
 
                 <div className="col-md-6 mb-4">
 
@@ -181,21 +181,22 @@ function Pharmacydashboard() {
 
                             <h4>
 
-                                View Medicines
+                                Manage Medicines
 
                             </h4>
 
                             <p>
 
-                                View all medicines in inventory.
+                                Mangae all medicines in inventory.
 
                             </p>
 
                             <button
                                 className="btn btn-success"
+                                onClick={() => navigate("/managemed")}
                             >
 
-                                View Medicines →
+                                Manage Medicines →
 
                             </button>
 
@@ -206,93 +207,9 @@ function Pharmacydashboard() {
                 </div>
 
 
-                {/* Update Medicine */}
+                
 
-                <div className="col-md-6 mb-4">
-
-                    <div className="card shadow rounded-4 h-100">
-
-                        <img
-                            src={updateMedicine}
-                            className="card-img-top"
-                            alt="View Medicine"
-                            style={{
-                                height:"250px",
-                                objectFit:"cover"
-                            }}
-                        />
-
-                        <div className="card-body text-center">
-
-                            <h4>
-
-                                Update Medicines
-
-                            </h4>
-
-                            <p>
-
-                                Update medicines in your inventory.
-
-                            </p>
-
-                            <button
-                                className="btn btn-success"
-                            >
-
-                                Update Medicines →
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                {/* Delete Medicine */}
-
-                <div className="col-md-6 mb-4">
-
-                    <div className="card shadow rounded-4 h-100">
-
-                        <img
-                            src={deleteMedicine}
-                            className="card-img-top"
-                            alt="View Medicine"
-                            style={{
-                                height:"250px",
-                                objectFit:"cover"
-                            }}
-                        />
-
-                        <div className="card-body text-center">
-
-                            <h4>
-
-                                Delete Medicines
-
-                            </h4>
-
-                            <p>
-
-                                Delete medicines in your inventory.
-
-                            </p>
-
-                            <button
-                                className="btn btn-success"
-                            >
-
-                                Delete Medicines →
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
+                
 
             </div>
 

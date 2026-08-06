@@ -7,6 +7,10 @@ import PharmacyRegister from "./pages/pharmacyregister";
 import PharmacyLogin from "./pages/pharmacylogin";
 import PharmacyDashboard from "./pages/Pharmacydashborad";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AddMedicine from "./pages/AddMedicine";
+import Managemed from "./pages/Managemed";
+import SearchMedicine from "./pages/SearchMedicine";
+import PrescriptionReader from "./pages/PrescriptionReader";
 
 
 function App() {
@@ -21,6 +25,10 @@ function App() {
         <Route path="/pharmacyregister" element={<PharmacyRegister />} />
         <Route path="/pharmacylogin" element={<PharmacyLogin />} />
         <Route path="/pharmacydashboard" element={<ProtectedRoute storageKey="pharmacy" loginPath="/pharmacylogin"><PharmacyDashboard /></ProtectedRoute>} />
+        <Route path="/addmedicine" element={<AddMedicine />} />
+        <Route path="/managemed" element={<Managemed />} />
+        <Route path="/searchmedicine" element={<SearchMedicine />}/>
+        <Route path="/prescriptionreader" element={<PrescriptionReader />}/>
 
       </Routes>
     </BrowserRouter>

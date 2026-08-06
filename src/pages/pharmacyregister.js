@@ -10,8 +10,31 @@ function UserRegister() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
+  const [mapsLink, setMapsLink] = useState("");
+  const [latitude, setLatitude] = useState("");
+  const [longitude, setLongitude] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+
+const extractCoordinates = (url) => {
+
+    const match = url.match(/@([-0-9.]+),([-0-9.]+)/);
+
+    if (!match) {
+
+        return null;
+
+    }
+
+    return {
+
+        latitude: parseFloat(match[1]),
+
+        longitude: parseFloat(match[2])
+
+    };
+
+};
 
  const handleRegister = async (e) => {
 
@@ -20,6 +43,16 @@ function UserRegister() {
     if (password !== confirmPassword) {
         alert("Passwords do not match!");
         return;
+    }
+
+    const coordinates = extractCoordinates(mapsLink);
+
+    if (!coordinates) {
+
+        alert("Please paste a valid full Google Maps URL.");
+
+        return;
+
     }
 
     try {
@@ -37,10 +70,13 @@ function UserRegister() {
                 pharmacy_name: pharmacyName,
                 owner_name: ownerName,
                 license_number: licenseNumber,
-                email,
-                phone,
-                location,
-                password
+                email: email,
+                phone: phone,
+                location: location,
+                maps_link: mapsLink,
+                latitude: coordinates.latitude,
+                longitude: coordinates.longitude,
+                password: password
 
             })
 
@@ -158,6 +194,23 @@ function UserRegister() {
                     onChange={(e) => setLocation(e.target.value)}
                     required
                   />
+                </div>
+
+                <div className="mb-3">
+                  <label className="form-label">Google Maps URL</label>
+
+                  <input
+                    type="url"
+                    className="form-control"
+                    placeholder="Paste Full Google Maps URL"
+                    value={mapsLink}
+                    onChange={(e) => setMapsLink(e.target.value)}
+                    required
+                  />
+
+                  <small className="text-muted">
+                    Paste the full Google Maps URL containing the coordinates.
+                  </small>
                 </div>
 
                 <div className="mb-3">
