@@ -204,13 +204,7 @@ function SearchMedicine() {
 
                                 </p>
 
-                                <p>
-
-                                    <strong>Distance :</strong>
-
-                                    {medicine.distance} km
-
-                                </p>
+                              
 
                                 <button
                                     className="btn btn-primary"

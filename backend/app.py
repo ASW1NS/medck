@@ -588,6 +588,26 @@ def read_prescription():
 
     matched_medicines = []
 
+    ignore_words = {
+
+        "PRESCRIPTION",
+        "DOCTOR",
+        "NAME",
+        "ADDRESS",
+        "DATE",
+        "DAYS",
+        "TAB",
+        "MG",
+        "ROUTE",
+        "DOSAGE",
+        "FREQUENCY",
+        "PERIOD",
+        "GST",
+        "PATIENT",
+        "UHID"
+
+    }
+
     
 
     # Match OCR text with medicine names
@@ -595,6 +615,8 @@ def read_prescription():
 
         text = text.upper().strip()
         if len(text) < 5:
+            continue
+        if text in ignore_words:
             continue
 
         match = process.extractOne(
@@ -616,7 +638,7 @@ def read_prescription():
 
             print(text, "->", medicine_name, score)
 
-            if score >90:
+            if score >=75:
 
                 matched_medicines.append(medicine_name)
 
@@ -629,6 +651,113 @@ def read_prescription():
         "status": "success",
 
         "medicines": matched_medicines
+
+    })
+
+@app.route("/prescriptionpharmacies", methods=["POST"])
+def prescription_pharmacies():
+
+    data = request.get_json()
+
+    medicine_names = data["medicines"]
+
+    user_latitude = data["user_latitude"]
+    user_longitude = data["user_longitude"]
+
+    conn = sqlite3.connect("medchecker.db")
+    conn.row_factory = sqlite3.Row
+
+    cur = conn.cursor()
+
+    pharmacy_data = {}
+
+    for medicine_name in medicine_names:
+
+        cur.execute("""
+            SELECT
+                m.id AS medicine_id,
+                m.medicine_name,
+                m.company,
+                m.price,
+                m.quantity,
+
+                p.id AS pharmacy_id,
+                p.pharmacy_name,
+                p.location,
+                p.maps_link,
+                p.latitude,
+                p.longitude
+
+            FROM medicines m
+
+            JOIN pharmacies p
+            ON m.pharmacy_id = p.id
+
+            WHERE m.medicine_name = ?
+        """, (medicine_name,))
+
+        medicines = cur.fetchall()
+
+        for medicine in medicines:
+
+            pharmacy_id = medicine["pharmacy_id"]
+
+            if pharmacy_id not in pharmacy_data:
+
+                distance = calculate_distance(
+                    user_latitude,
+                    user_longitude,
+                    medicine["latitude"],
+                    medicine["longitude"]
+                )
+
+                pharmacy_data[pharmacy_id] = {
+
+                    "pharmacy_id": pharmacy_id,
+                    "pharmacy_name": medicine["pharmacy_name"],
+                    "location": medicine["location"],
+                    "maps_link": medicine["maps_link"],
+                    "latitude": medicine["latitude"],
+                    "longitude": medicine["longitude"],
+                    "distance": distance,
+                    "medicines": []
+
+                }
+
+            pharmacy_data[pharmacy_id]["medicines"].append({
+
+                "medicine_id": medicine["medicine_id"],
+                "medicine_name": medicine["medicine_name"],
+                "company": medicine["company"],
+                "price": medicine["price"],
+                "quantity": medicine["quantity"]
+
+            })
+
+    conn.close()
+
+    pharmacies = list(pharmacy_data.values())
+
+    # Count available prescription medicines
+    for pharmacy in pharmacies:
+
+        pharmacy["medicine_count"] = len(
+            pharmacy["medicines"]
+        )
+
+    # Sort nearest pharmacy first
+    pharmacies.sort(
+        key=lambda pharmacy: pharmacy["distance"]
+    )
+
+    # Maximum 10 pharmacies
+    pharmacies = pharmacies[:10]
+
+    return jsonify({
+
+        "status": "success",
+
+        "pharmacies": pharmacies
 
     })
 
