@@ -15,6 +15,13 @@ function UserRegister() {
 
     e.preventDefault();
 
+    const phoneRegex = /^\d{10,}$/;
+
+    if (!phoneRegex.test(phone)) {
+        alert("Phone number must contain at least 10 digits.");
+        return;
+    }
+
     if (password !== confirmPassword) {
         alert("Passwords do not match!");
         return;
@@ -109,6 +116,7 @@ function UserRegister() {
                     placeholder="Enter Phone Number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
+                    minLength="10"
                     required
                   />
                 </div>
